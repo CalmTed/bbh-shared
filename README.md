@@ -43,17 +43,33 @@ npm run build   # emits dist/ (CommonJS + .d.ts)
 
 ## Consuming it from the two repos (not yet wired)
 
-Creating the package is step one. Wiring each repo to import from it is a separate,
-per-repo task because it touches CI: both repos run `npm ci`, which cannot see a
-sibling `file:../bbh-shared` path dependency (the other repo isn't checked out in the
-Actions runner). Pick one before wiring — **decision left to Fedir**:
+**Decision (2026-07-11): public GitHub repo, consumed as a git dependency.** The whole
+project is open source and this package holds nothing secret (endpoint paths, API
+version, type shapes — all already ship inside the app bundle), so a public repo needs
+**no registry, no publish step, and no CI auth**. Each repo depends on a pinned ref:
 
-1. **Publish to a registry** (npm private pkg / GitHub Packages) and depend on a
-   version. Cleanest for CI; needs auth setup.
-2. **Git dependency** (`"bbh-shared": "github:CalmTed/bbh-shared#<tag>"`). No registry;
-   pin by tag/commit.
-3. **Path dependency + CI checkout** of the second repo in the workflow. Keeps local
-   dev simple; makes CI workflows heavier.
+```jsonc
+// bible-by-heart/package.json and bbh-api/package.json
+"dependencies": {
+  "bbh-shared": "github:CalmTed/bbh-shared#v0.0.1"
+}
+```
 
-Until then this package builds and is tested on its own. Both repos still hold their
-own copies of these types; the next tasks replace those copies with imports from here.
+How it resolves: `npm ci` / `yarn install` clones the public repo at that ref and uses
+its **committed `dist/`** (compiled JS + `.d.ts`) directly — no build step at install.
+(`dist/` is committed on purpose: Yarn 1 does not run a git dep's `prepare` script, so
+building on install is not portable. See `.gitignore`.) Public repo ⇒ the git clone
+needs no token in GitHub Actions. Pin by **tag** (`#v0.0.1`) or commit SHA for
+reproducible installs; cut a new tag whenever the contract changes.
+
+Wiring each repo is a separate per-repo task (swap the local copies of these types for
+`import { … } from "bbh-shared"`). Until then this package builds and is tested on its
+own, and both repos still hold their own copies.
+
+### Release checklist (when the contract changes)
+
+1. Bump `version` in `package.json` and `API_VERSION` in `src/apiVersion.ts` (and add
+   the new entry to `API_COMPATIBILITY`) if the wire changed.
+2. **`npm run build`** (regenerate the committed `dist/`) and `npm test`.
+3. Commit `src/` **and** `dist/`, then tag: `git tag v0.0.x && git push --tags`.
+4. Bump the `#v0.0.x` ref in each consuming repo's `package.json`.

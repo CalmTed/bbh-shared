@@ -1,3 +1,6 @@
 node_modules/
-dist/
 *.log
+
+# dist/ is intentionally committed: this package is consumed as a git dependency,
+# and Yarn 1 does not run a git dep's `prepare` build. Committing the build output
+# means consumers (npm, yarn, EAS) need no build step. Rebuild it before tagging.

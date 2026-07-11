@@ -19,8 +19,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "lint": "tsc -p tsconfig.json --noEmit",
-    "test": "npm run build && node --test dist",
-    "prepare": "npm run build"
+    "test": "npm run build && node --test dist"
   },
   "devDependencies": {
     "@types/node": "^20.11.0",
