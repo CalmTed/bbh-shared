@@ -1,0 +1,8 @@
+/**
+ * bbh-shared - the client<->server contract for Bible by Heart.
+ * Consumed by both the app (bible-by-heart) and the API (bbh-api).
+ */
+export * from "./primitives";
+export * from "./apiVersion";
+export * from "./endpoints";
+export * from "./auth";

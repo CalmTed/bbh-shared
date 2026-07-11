@@ -1,0 +1,29 @@
+{
+  "name": "bbh-shared",
+  "version": "0.0.1",
+  "description": "Shared client<->server contract for Bible by Heart (bible-by-heart app + bbh-api): request/response types, endpoint paths, API version compatibility, and duplicated primitives. Not a monorepo - a standalone package both repos depend on.",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test dist",
+    "prepare": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.9.2"
+  }
+}
