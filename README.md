@@ -41,7 +41,12 @@ npm test        # builds, then runs node:test on the compiled output
 npm run build   # emits dist/ (CommonJS + .d.ts)
 ```
 
-## Consuming it from the two repos (not yet wired)
+## Consuming it from the two repos (wired 2026-07-11)
+
+Both repos now depend on this package at `#v0.0.1`. Initial consumption: the app sources
+`API_VERSION`; the server sources `AddressType`, `PASSAGELEVEL`, `TESTLEVEL`. Still to
+migrate (future tasks): the app's `API_LINK` → `API_ENDPOINTS`, auth bodies → the DTOs
+here, and the divergent user models.
 
 **Decision (2026-07-11): public GitHub repo, consumed as a git dependency.** The whole
 project is open source and this package holds nothing secret (endpoint paths, API
