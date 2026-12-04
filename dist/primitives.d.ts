@@ -6,8 +6,8 @@
  *   - server: src/models.ts (`AppAddressType`), src/constants.ts (`PASSAGELEVEL`, `TESTLEVEL`)
  *
  * Note: the server's `AppAddressType` currently declares `endChapterNum`/`endVerseNum`
- * as non-null `number`; the app (the source of truth for learning data,
- * ARCHITECTURE §3.2) allows `null` for single-verse / single-chapter references.
+ * as non-null `number`; the app (the source of truth for learning data)
+ * allows `null` for single-verse / single-chapter references.
  * This shared type keeps the app's nullable shape.
  */
 /** A Bible passage address. End fields are `null` for single-verse/single-chapter refs. */

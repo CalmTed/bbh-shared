@@ -2,7 +2,7 @@
  * API version compatibility contract.
  *
  * The app syncs with the API only when their versions are compatible; otherwise
- * sync is disabled but the app stays fully usable offline (ARCHITECTURE §3.3).
+ * sync is disabled but the app stays fully usable offline.
  * The server exposes its version at `GET /api/version` -> { version }.
  */
 /**

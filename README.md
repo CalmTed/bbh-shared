@@ -7,9 +7,9 @@ The shared **client↔server contract** for Bible by Heart, depended on by both 
 
 This is **not a monorepo merge**. It is a small standalone package that holds only
 what genuinely crosses the network or is otherwise duplicated verbatim between the
-two codebases (STRATEGY §4.1, ARCHITECTURE §4). Learning-data models (full user,
+two codebases. Learning-data models (full user,
 passage, history, settings) are intentionally **not** here yet — they arrive with the
-sync feature (STRATEGY §6.2).
+sync feature.
 
 ## What's inside (`src/`)
 
