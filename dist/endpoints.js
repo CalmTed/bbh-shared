@@ -23,6 +23,7 @@ exports.API_ENDPOINTS = {
     requestEmailConfirmation: "api/user/requestEmailConfirmation",
     confirmEmail: "api/user/confirmEmail",
     requestPasswordReset: "api/user/requestPaswordReset",
-    confirmPasswordReset: "api/user/confirmPasswordReset"
+    confirmPasswordReset: "api/user/confirmPasswordReset",
+    translationPassage: "api/translation/getPassage"
 };
 //# sourceMappingURL=endpoints.js.map

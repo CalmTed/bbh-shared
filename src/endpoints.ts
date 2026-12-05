@@ -20,7 +20,8 @@ export const API_ENDPOINTS = {
   requestEmailConfirmation: "api/user/requestEmailConfirmation",
   confirmEmail: "api/user/confirmEmail",
   requestPasswordReset: "api/user/requestPaswordReset",
-  confirmPasswordReset: "api/user/confirmPasswordReset"
+  confirmPasswordReset: "api/user/confirmPasswordReset",
+  translationPassage: "api/translation/getPassage"
 } as const;
 
 /** Keys of {@link API_ENDPOINTS}. */
