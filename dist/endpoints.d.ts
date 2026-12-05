@@ -22,6 +22,7 @@ export declare const API_ENDPOINTS: {
     readonly requestPasswordReset: "api/user/requestPaswordReset";
     readonly confirmPasswordReset: "api/user/confirmPasswordReset";
     readonly translationPassage: "api/translation/getPassage";
+    readonly feedbackReport: "api/feedback/report";
 };
 /** Keys of {@link API_ENDPOINTS}. */
 export type ApiEndpointName = keyof typeof API_ENDPOINTS;
