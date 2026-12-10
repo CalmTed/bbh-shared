@@ -22,6 +22,7 @@ export const API_ENDPOINTS = {
   requestPasswordReset: "api/user/requestPaswordReset",
   confirmPasswordReset: "api/user/confirmPasswordReset",
   translationPassage: "api/translation/getPassage",
+  suggestionTexts: "api/suggestions/getTexts",
   feedbackReport: "api/feedback/report"
 } as const;
 

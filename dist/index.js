@@ -22,4 +22,5 @@ __exportStar(require("./primitives"), exports);
 __exportStar(require("./apiVersion"), exports);
 __exportStar(require("./endpoints"), exports);
 __exportStar(require("./auth"), exports);
+__exportStar(require("./suggestions"), exports);
 //# sourceMappingURL=index.js.map
