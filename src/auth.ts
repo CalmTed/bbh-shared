@@ -38,6 +38,19 @@ export interface LoginResponse {
   refreshToken: string;
 }
 
+/** The login providers the server knows. */
+export type OauthProviderId = "google";
+
+/**
+ * POST /api/user/oauth - signs in with the ID token the provider's SDK made on the
+ * device, making the account when there is none; answers with a LoginResponse.
+ */
+export interface OauthLoginRequest {
+  provider: OauthProviderId;
+  idToken: string;
+  appLanguage?: AppLanguage;
+}
+
 /** POST /api/user/refreshToken */
 export interface RefreshTokenRequest {
   accessToken: string;

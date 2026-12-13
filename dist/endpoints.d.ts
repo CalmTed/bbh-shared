@@ -12,6 +12,7 @@ export declare const API_ENDPOINTS: {
     readonly icon: "static/logo.png";
     readonly createUser: "api/user/create";
     readonly login: "api/user/login";
+    readonly oauthLogin: "api/user/oauth";
     readonly refreshToken: "api/user/refreshToken";
     readonly logout: "api/user/logout";
     readonly getUserData: "api/user/get";
@@ -22,6 +23,7 @@ export declare const API_ENDPOINTS: {
     readonly requestPasswordReset: "api/user/requestPaswordReset";
     readonly confirmPasswordReset: "api/user/confirmPasswordReset";
     readonly translationPassage: "api/translation/getPassage";
+    readonly suggestionList: "api/suggestions/getList";
     readonly suggestionTexts: "api/suggestions/getTexts";
     readonly feedbackReport: "api/feedback/report";
 };

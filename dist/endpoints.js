@@ -15,6 +15,7 @@ exports.API_ENDPOINTS = {
     icon: "static/logo.png",
     createUser: "api/user/create",
     login: "api/user/login",
+    oauthLogin: "api/user/oauth",
     refreshToken: "api/user/refreshToken",
     logout: "api/user/logout",
     getUserData: "api/user/get",
@@ -25,6 +26,7 @@ exports.API_ENDPOINTS = {
     requestPasswordReset: "api/user/requestPaswordReset",
     confirmPasswordReset: "api/user/confirmPasswordReset",
     translationPassage: "api/translation/getPassage",
+    suggestionList: "api/suggestions/getList",
     suggestionTexts: "api/suggestions/getTexts",
     feedbackReport: "api/feedback/report"
 };
