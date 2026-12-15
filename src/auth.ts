@@ -51,6 +51,29 @@ export interface OauthLoginRequest {
   appLanguage?: AppLanguage;
 }
 
+/**
+ * POST /api/user/requestCode - sends a six-digit sign-in code to the email; answers
+ * { sent: true }, or 429 with Retry-After when one was sent less than a minute ago.
+ */
+export interface RequestEmailCodeRequest {
+  email: string;
+  appLanguage?: AppLanguage;
+}
+export interface RequestEmailCodeResponse {
+  sent: true;
+}
+
+/**
+ * POST /api/user/codeLogin - signs in with the code sent to the email, making the
+ * account on the first sign-in; answers with a LoginResponse, 401 for a wrong, old
+ * or used code.
+ */
+export interface EmailCodeLoginRequest {
+  email: string;
+  code: string;
+  appLanguage?: AppLanguage;
+}
+
 /** POST /api/user/refreshToken */
 export interface RefreshTokenRequest {
   accessToken: string;

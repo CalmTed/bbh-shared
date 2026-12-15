@@ -13,6 +13,8 @@ export declare const API_ENDPOINTS: {
     readonly createUser: "api/user/create";
     readonly login: "api/user/login";
     readonly oauthLogin: "api/user/oauth";
+    readonly requestEmailCode: "api/user/requestCode";
+    readonly emailCodeLogin: "api/user/codeLogin";
     readonly refreshToken: "api/user/refreshToken";
     readonly logout: "api/user/logout";
     readonly getUserData: "api/user/get";

@@ -16,6 +16,8 @@ exports.API_ENDPOINTS = {
     createUser: "api/user/create",
     login: "api/user/login",
     oauthLogin: "api/user/oauth",
+    requestEmailCode: "api/user/requestCode",
+    emailCodeLogin: "api/user/codeLogin",
     refreshToken: "api/user/refreshToken",
     logout: "api/user/logout",
     getUserData: "api/user/get",
