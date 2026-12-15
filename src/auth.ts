@@ -12,27 +12,7 @@ export type ProfileVisibility = "private" | "reference_link_olny" | "public";
 export type DataVisibility = "private" | "public";
 export type UserRights = "developer" | "admin" | "full" | "trial" | "free";
 
-/** POST /api/user/create */
-export interface CreateUserRequest {
-  userName: string;
-  email: string;
-  password: string;
-  appLanguage?: AppLanguage;
-}
-export interface CreateUserResponse {
-  uuid: string;
-  email: string;
-  userName: string;
-  userRights: string;
-  registrationDate: number;
-  isEmailConfirmed: number;
-}
-
-/** POST /api/user/login - the `email` field also accepts a username. */
-export interface LoginRequest {
-  email: string;
-  password: string;
-}
+/** The token pair every way in answers with. */
 export interface LoginResponse {
   token: string;
   refreshToken: string;
@@ -87,7 +67,6 @@ export interface RefreshTokenResponse {
 /** POST /api/user/edit - only the provided fields are updated. */
 export interface EditUserRequest {
   uuid: string;
-  password?: string;
   appLanguage?: AppLanguage;
   userTitle?: string;
   birthDate?: number;
@@ -95,15 +74,4 @@ export interface EditUserRequest {
   isDataPublic?: DataVisibility;
   friends?: string;
   blockedUsers?: string;
-}
-
-/** POST /api/user/requestPaswordReset */
-export interface RequestPasswordResetRequest {
-  email: string;
-}
-
-/** POST /api/user/confirmPasswordReset */
-export interface ConfirmPasswordResetRequest {
-  code: string;
-  password: string;
 }
