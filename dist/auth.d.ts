@@ -16,7 +16,7 @@ export interface LoginResponse {
     refreshToken: string;
 }
 /** The login providers the server knows. */
-export type OauthProviderId = "google";
+export type OauthProviderId = "google" | "apple";
 /**
  * POST /api/user/oauth - signs in with the ID token the provider's SDK made on the
  * device, making the account when there is none; answers with a LoginResponse.
@@ -24,6 +24,10 @@ export type OauthProviderId = "google";
 export interface OauthLoginRequest {
     provider: OauthProviderId;
     idToken: string;
+    /** Apple, required: the nonce the app made for this sign-in; Apple's token carries its hex SHA-256. */
+    nonce?: string;
+    /** Apple: the one-time code the server trades for the grant it revokes when the account is deleted. */
+    authorizationCode?: string;
     appLanguage?: AppLanguage;
 }
 /**
