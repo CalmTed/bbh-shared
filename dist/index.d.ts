@@ -8,4 +8,5 @@ export * from "./endpoints";
 export * from "./auth";
 export * from "./suggestions";
 export * from "./messages";
+export * from "./sync";
 //# sourceMappingURL=index.d.ts.map

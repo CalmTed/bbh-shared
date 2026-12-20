@@ -24,4 +24,5 @@ __exportStar(require("./endpoints"), exports);
 __exportStar(require("./auth"), exports);
 __exportStar(require("./suggestions"), exports);
 __exportStar(require("./messages"), exports);
+__exportStar(require("./sync"), exports);
 //# sourceMappingURL=index.js.map

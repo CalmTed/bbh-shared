@@ -24,6 +24,7 @@ exports.API_ENDPOINTS = {
     suggestionList: "api/suggestions/getList",
     suggestionTexts: "api/suggestions/getTexts",
     feedbackReport: "api/feedback/report",
-    homeMessages: "api/messages/getCurrent"
+    homeMessages: "api/messages/getCurrent",
+    syncExchange: "api/sync/exchange"
 };
 //# sourceMappingURL=endpoints.js.map
