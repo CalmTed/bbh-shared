@@ -23,6 +23,7 @@ exports.API_ENDPOINTS = {
     translationPassage: "api/translation/getPassage",
     suggestionList: "api/suggestions/getList",
     suggestionTexts: "api/suggestions/getTexts",
-    feedbackReport: "api/feedback/report"
+    feedbackReport: "api/feedback/report",
+    homeMessages: "api/messages/getCurrent"
 };
 //# sourceMappingURL=endpoints.js.map

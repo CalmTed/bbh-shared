@@ -20,7 +20,8 @@ export const API_ENDPOINTS = {
   translationPassage: "api/translation/getPassage",
   suggestionList: "api/suggestions/getList",
   suggestionTexts: "api/suggestions/getTexts",
-  feedbackReport: "api/feedback/report"
+  feedbackReport: "api/feedback/report",
+  homeMessages: "api/messages/getCurrent"
 } as const;
 
 /** Keys of {@link API_ENDPOINTS}. */
