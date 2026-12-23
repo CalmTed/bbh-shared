@@ -16,6 +16,8 @@ export const API_VERSION = "0.0.1";
 /** Response body of `GET /api/version`. */
 export interface ApiVersionResponse {
   version: string;
+  /** When the server was built, as an ISO time; older servers do not say. */
+  built?: string;
 }
 
 /**
