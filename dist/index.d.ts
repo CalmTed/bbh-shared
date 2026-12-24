@@ -9,4 +9,5 @@ export * from "./auth";
 export * from "./suggestions";
 export * from "./messages";
 export * from "./sync";
+export * from "./statistics";
 //# sourceMappingURL=index.d.ts.map

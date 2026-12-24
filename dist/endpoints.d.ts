@@ -23,6 +23,7 @@ export declare const API_ENDPOINTS: {
     readonly feedbackReport: "api/feedback/report";
     readonly homeMessages: "api/messages/getCurrent";
     readonly syncExchange: "api/sync/exchange";
+    readonly statisticsAdd: "api/statistics/add";
 };
 /** Keys of {@link API_ENDPOINTS}. */
 export type ApiEndpointName = keyof typeof API_ENDPOINTS;

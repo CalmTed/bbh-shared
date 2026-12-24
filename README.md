@@ -19,6 +19,7 @@ sync feature.
 | `endpoints.ts` | `API_ENDPOINTS` (endpoint paths, single source of truth) + name/path types |
 | `auth.ts` | request/response DTOs for the user/auth endpoints (create, login, refresh, edit, password reset) |
 | `sync.ts` | the sync call (`SyncAsk`, `SyncAnswer`), each part's record, `SYNC_LIMITS`, how a log's sum is made |
+| `statistics.ts` | the call that adds a phone's anonymous day totals (`StatisticsAsk`) |
 | `primitives.ts` | `AddressType` and the `PASSAGELEVEL` / `TESTLEVEL` enums (duplicated verbatim today) |
 | `index.ts` | barrel re-export |
 

@@ -25,4 +25,5 @@ __exportStar(require("./auth"), exports);
 __exportStar(require("./suggestions"), exports);
 __exportStar(require("./messages"), exports);
 __exportStar(require("./sync"), exports);
+__exportStar(require("./statistics"), exports);
 //# sourceMappingURL=index.js.map

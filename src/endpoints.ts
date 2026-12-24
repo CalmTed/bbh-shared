@@ -22,7 +22,8 @@ export const API_ENDPOINTS = {
   suggestionTexts: "api/suggestions/getTexts",
   feedbackReport: "api/feedback/report",
   homeMessages: "api/messages/getCurrent",
-  syncExchange: "api/sync/exchange"
+  syncExchange: "api/sync/exchange",
+  statisticsAdd: "api/statistics/add"
 } as const;
 
 /** Keys of {@link API_ENDPOINTS}. */
